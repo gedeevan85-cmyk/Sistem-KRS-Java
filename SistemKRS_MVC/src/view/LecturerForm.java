@@ -1,0 +1,569 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package view;
+
+import controller.LecturerController;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import model.Lecturer;
+import javax.swing.JOptionPane;
+
+/**
+ *
+ * @author gedee
+ */
+public class LecturerForm extends javax.swing.JFrame {
+    private LecturerController lecturerController;
+    private ArrayList<Lecturer> lecturerList;
+    private int selectedLectureID = -1;
+    private int currentPage = 1;
+    private final int pageSize = 10;
+    private int totalPage = 1;
+    private DashboardForm dashboard;
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LecturerForm.class.getName());
+
+    /**
+     * Creates new form MahasiswaForm
+     */
+    public LecturerForm(DashboardForm dashboard) {
+        initComponents();
+        
+        lecturerController = new LecturerController();        
+        this.dashboard = dashboard;
+        
+        loadTable();       
+        clearForm();
+        
+        setSize(1100,780);
+        setLocationRelativeTo(null);
+        setResizable(false);
+    }
+    
+    private void loadTable() {
+
+        lecturerList = lecturerController.findAll();
+        
+        currentPage = 1;
+        
+        refreshTable();
+    }
+    
+    private void loadTable(ArrayList<Lecturer> lecturers) {
+
+        DefaultTableModel model = (DefaultTableModel) jTableDataDosen.getModel();
+
+        model.setRowCount(0);
+
+        for (Lecturer lecturer : lecturers) {
+
+            Object[] row = {
+
+                lecturer.getNidn(),
+                lecturer.getName(),
+                lecturer.getExpertise(),
+                lecturer.getCardID()
+            };
+            
+            model.addRow(row);
+        }
+    }
+    
+    private void refreshTable() {
+
+        int totalData = lecturerList.size();
+
+        totalPage = (int) Math.ceil((double) totalData / pageSize);
+
+        if (totalPage == 0) {
+
+            totalPage = 1;
+        }
+
+        int fromIndex = (currentPage - 1) * pageSize;
+
+        int toIndex = Math.min(fromIndex + pageSize, totalData);
+
+        ArrayList<Lecturer> currentData = new ArrayList<>(lecturerList.subList(fromIndex, toIndex));
+
+        loadTable(currentData);
+
+        jLabelPage.setText("Halaman " + currentPage + " / " + totalPage);
+
+        jButtonPrevious.setEnabled(currentPage > 1);
+
+        jButtonNext.setEnabled(currentPage < totalPage);
+    }
+    
+    private void clearForm() {
+
+        jTextFieldNIDNIsi.setText("");
+
+        jTextFieldNamaIsi.setText("");
+
+        jTextFieldCardIDIsi.setText("");
+
+        jTextFieldExpertiseIsi.setText("");
+
+        selectedLectureID = -1;
+
+        jTextFieldNIDNIsi.requestFocus();
+    }
+    
+    private boolean validateInput() {
+
+        if (jTextFieldNIDNIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"NIDN tidak boleh kosong.");
+
+            jTextFieldNIDNIsi.requestFocus();
+
+            return false;
+        }
+        
+        if (!jTextFieldNIDNIsi.getText().matches("\\d+")) {
+
+            JOptionPane.showMessageDialog(this,"NIDN harus berupa angka.");
+
+            jTextFieldNIDNIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldNamaIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Nama tidak boleh kosong.");
+
+            jTextFieldNamaIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldCardIDIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Card ID tidak boleh kosong.");
+
+            jTextFieldCardIDIsi.requestFocus();
+
+            return false;
+        }
+        
+        if (!jTextFieldCardIDIsi.getText().matches("\\d+")) {
+
+            JOptionPane.showMessageDialog(this,"Card ID harus berupa angka.");
+
+            jTextFieldCardIDIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldExpertiseIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Expertise tidak boleh kosong.");
+
+            jTextFieldExpertiseIsi.requestFocus();
+
+            return false;
+        }
+        return true;
+    }
+    
+    private Lecturer getLecturerFromForm() {
+
+        Lecturer lecturer = new Lecturer();
+
+        lecturer.setCardID(jTextFieldCardIDIsi.getText());
+
+        lecturer.setNidn(jTextFieldNIDNIsi.getText());
+
+        lecturer.setName(jTextFieldNamaIsi.getText());
+
+        lecturer.setExpertise(jTextFieldExpertiseIsi.getText());
+
+        return lecturer;
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabelJudul = new javax.swing.JLabel();
+        jLabelNIDN = new javax.swing.JLabel();
+        jLabelNama = new javax.swing.JLabel();
+        jLabelExpertise = new javax.swing.JLabel();
+        jLabelCardID = new javax.swing.JLabel();
+        jButtonSave = new javax.swing.JButton();
+        jButtonUpdate = new javax.swing.JButton();
+        jButtonDelete = new javax.swing.JButton();
+        jButtonClear = new javax.swing.JButton();
+        jTextFieldNIDNIsi = new javax.swing.JTextField();
+        jTextFieldNamaIsi = new javax.swing.JTextField();
+        jTextFieldCardIDIsi = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTableDataDosen = new javax.swing.JTable();
+        jLabelSearchDsn = new javax.swing.JLabel();
+        jTextFieldCariDsnIsi = new javax.swing.JTextField();
+        jTextFieldExpertiseIsi = new javax.swing.JTextField();
+        jButtonPrevious = new javax.swing.JButton();
+        jLabelPage = new javax.swing.JLabel();
+        jButtonNext = new javax.swing.JButton();
+        jButtonDashboard = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabelJudul.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabelJudul.setText("Data Dosen");
+
+        jLabelNIDN.setText("NIDN");
+
+        jLabelNama.setText("Nama   ");
+
+        jLabelExpertise.setText("Expertise");
+
+        jLabelCardID.setText("Card ID ");
+
+        jButtonSave.setText("Save");
+        jButtonSave.addActionListener(this::jButtonSaveActionPerformed);
+
+        jButtonUpdate.setText("Update");
+        jButtonUpdate.addActionListener(this::jButtonUpdateActionPerformed);
+
+        jButtonDelete.setText("Delete");
+        jButtonDelete.addActionListener(this::jButtonDeleteActionPerformed);
+
+        jButtonClear.setText("Clear");
+        jButtonClear.addActionListener(this::jButtonClearActionPerformed);
+
+        jTableDataDosen.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "NIDN", "Nama", "Expertise", "ID Card"
+            }
+        ));
+        jTableDataDosen.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTableDataDosenMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTableDataDosen);
+
+        jLabelSearchDsn.setText("Cari Dosen");
+
+        jTextFieldCariDsnIsi.addActionListener(this::jTextFieldCariDsnIsiActionPerformed);
+        jTextFieldCariDsnIsi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCariDsnIsiKeyReleased(evt);
+            }
+        });
+
+        jButtonPrevious.setText("Previous");
+        jButtonPrevious.addActionListener(this::jButtonPreviousActionPerformed);
+
+        jLabelPage.setText("Halaman 1 /  1");
+
+        jButtonNext.setText("Next");
+        jButtonNext.addActionListener(this::jButtonNextActionPerformed);
+
+        jButtonDashboard.setText("Dashboard");
+        jButtonDashboard.addActionListener(this::jButtonDashboardActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(19, 19, 19)
+                            .addComponent(jLabelJudul))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(30, 30, 30)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabelNIDN, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jTextFieldNIDNIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabelNama, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jTextFieldNamaIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGap(45, 45, 45)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabelCardID)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jTextFieldCardIDIsi))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabelExpertise, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jTextFieldExpertiseIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGap(52, 52, 52)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jButtonSave)
+                                .addComponent(jButtonDelete))
+                            .addGap(72, 72, 72)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jButtonClear)
+                                .addComponent(jButtonUpdate))))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(jLabelSearchDsn)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jTextFieldCariDsnIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 824, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButtonPrevious)
+                        .addGap(295, 295, 295)
+                        .addComponent(jLabelPage)
+                        .addGap(305, 305, 305)
+                        .addComponent(jButtonNext)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addComponent(jButtonDashboard)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(jLabelJudul)
+                .addGap(52, 52, 52)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextFieldNIDNIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelNIDN)
+                    .addComponent(jLabelExpertise)
+                    .addComponent(jTextFieldExpertiseIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonSave)
+                    .addComponent(jButtonUpdate))
+                .addGap(42, 42, 42)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelNama)
+                    .addComponent(jTextFieldNamaIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelCardID)
+                    .addComponent(jTextFieldCardIDIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonDelete)
+                    .addComponent(jButtonClear))
+                .addGap(71, 71, 71)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelSearchDsn)
+                    .addComponent(jTextFieldCariDsnIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 384, Short.MAX_VALUE)
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonNext)
+                    .addComponent(jLabelPage)
+                    .addComponent(jButtonPrevious))
+                .addGap(29, 29, 29))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButtonDashboard)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSaveActionPerformed
+        if (!validateInput()) {
+
+            return;
+
+        }
+        
+        Lecturer lecturer = getLecturerFromForm();
+
+        boolean success = lecturerController.save(lecturer);
+
+        if (success) {
+
+            JOptionPane.showMessageDialog(this,"Data berhasil disimpan.");
+
+            loadTable();
+
+            clearForm();
+
+        } else {
+
+            JOptionPane.showMessageDialog(this,"Data gagal disimpan.");
+        }
+    }//GEN-LAST:event_jButtonSaveActionPerformed
+
+    private void jTableDataDosenMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableDataDosenMouseClicked
+        int selectedRow = jTableDataDosen.getSelectedRow();
+        
+        if (selectedRow == -1) {
+            return;
+        }
+
+        int actualIndex = (currentPage - 1) * pageSize + selectedRow;
+        
+        if (actualIndex >= lecturerList.size()) {
+            return;
+        }
+
+        Lecturer lecturer = lecturerList.get(actualIndex);
+
+        selectedLectureID = lecturer.getLectureID();
+
+        jTextFieldNIDNIsi.setText(lecturer.getNidn());
+
+        jTextFieldNamaIsi.setText(lecturer.getName());
+
+        jTextFieldCardIDIsi.setText(lecturer.getCardID());
+
+        jTextFieldExpertiseIsi.setText(lecturer.getExpertise());
+    }//GEN-LAST:event_jTableDataDosenMouseClicked
+
+    private void jButtonUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonUpdateActionPerformed
+        if (!validateInput()) {
+
+            return;
+        } 
+        
+        if (selectedLectureID == -1) {
+
+            JOptionPane.showMessageDialog(this,"Silakan pilih dosen terlebih dahulu.");
+
+            return;
+        }
+
+        Lecturer lecturer = getLecturerFromForm();
+
+        lecturer.setLectureID(selectedLectureID);
+
+        boolean success = lecturerController.update(lecturer);
+
+        if (success) {
+
+            JOptionPane.showMessageDialog(this,"Data berhasil diupdate.");
+
+            loadTable();
+
+            clearForm();
+
+            selectedLectureID = -1;
+        } else {
+
+            JOptionPane.showMessageDialog(this,"Data gagal diupdate.");
+        }
+    }//GEN-LAST:event_jButtonUpdateActionPerformed
+
+    private void jButtonClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonClearActionPerformed
+        clearForm();
+    }//GEN-LAST:event_jButtonClearActionPerformed
+
+    private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
+        if (selectedLectureID == -1) {
+
+            JOptionPane.showMessageDialog(this,"Silakan pilih dosen terlebih dahulu.");
+
+            return;
+        }
+
+        int pilihan = JOptionPane.showConfirmDialog(
+
+                this,
+                "Apakah Anda yakin ingin menghapus data ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (pilihan == JOptionPane.YES_OPTION) {
+
+            boolean success = lecturerController.delete(selectedLectureID);
+
+            if (success) {
+
+                JOptionPane.showMessageDialog(this,"Data berhasil dihapus.");
+
+                loadTable();
+
+                clearForm();
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,"Data gagal dihapus.");
+            }
+        }
+    }//GEN-LAST:event_jButtonDeleteActionPerformed
+
+    private void jTextFieldCariDsnIsiKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCariDsnIsiKeyReleased
+        String keyword = jTextFieldCariDsnIsi.getText();
+        
+        lecturerList = lecturerController.search(keyword);
+
+        currentPage = 1;
+
+        refreshTable();
+    }//GEN-LAST:event_jTextFieldCariDsnIsiKeyReleased
+
+    private void jButtonNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNextActionPerformed
+        if (currentPage < totalPage) {
+
+            currentPage++;
+
+            refreshTable();
+        }
+    }//GEN-LAST:event_jButtonNextActionPerformed
+
+    private void jTextFieldCariDsnIsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldCariDsnIsiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldCariDsnIsiActionPerformed
+
+    private void jButtonPreviousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPreviousActionPerformed
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            refreshTable();
+        }
+    }//GEN-LAST:event_jButtonPreviousActionPerformed
+
+    private void jButtonDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDashboardActionPerformed
+        dashboard.loadStatistic();
+        
+        dashboard.setVisible(true);
+
+        dispose();
+    }//GEN-LAST:event_jButtonDashboardActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonClear;
+    private javax.swing.JButton jButtonDashboard;
+    private javax.swing.JButton jButtonDelete;
+    private javax.swing.JButton jButtonNext;
+    private javax.swing.JButton jButtonPrevious;
+    private javax.swing.JButton jButtonSave;
+    private javax.swing.JButton jButtonUpdate;
+    private javax.swing.JLabel jLabelCardID;
+    private javax.swing.JLabel jLabelExpertise;
+    private javax.swing.JLabel jLabelJudul;
+    private javax.swing.JLabel jLabelNIDN;
+    private javax.swing.JLabel jLabelNama;
+    private javax.swing.JLabel jLabelPage;
+    private javax.swing.JLabel jLabelSearchDsn;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTableDataDosen;
+    private javax.swing.JTextField jTextFieldCardIDIsi;
+    private javax.swing.JTextField jTextFieldCariDsnIsi;
+    private javax.swing.JTextField jTextFieldExpertiseIsi;
+    private javax.swing.JTextField jTextFieldNIDNIsi;
+    private javax.swing.JTextField jTextFieldNamaIsi;
+    // End of variables declaration//GEN-END:variables
+}

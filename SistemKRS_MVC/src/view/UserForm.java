@@ -1,0 +1,588 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package view;
+
+import controller.UserController;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import model.User;
+import javax.swing.JOptionPane;
+
+/**
+ *
+ * @author gedee
+ */
+public class UserForm extends javax.swing.JFrame {
+    private UserController userController;
+    private ArrayList<User> userList;
+    private int selectedUserID = -1;
+    private int currentPage = 1;
+    private final int pageSize = 10;
+    private int totalPage = 1;
+    private DashboardForm dashboard;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UserForm.class.getName());
+
+    /**
+     * Creates new form MahasiswaForm
+     */
+    public UserForm(DashboardForm dashboard) {
+        initComponents();
+        
+        userController = new UserController();      
+        this.dashboard = dashboard;
+        
+        loadTable();        
+        clearForm();
+        
+        setSize(1100,780);
+        setLocationRelativeTo(null);
+        setResizable(false);
+    }
+    
+    private void loadTable() {
+
+        userList = userController.findAll();
+        
+        currentPage = 1;
+        
+        refreshTable();
+    }
+    
+    private void loadTable(ArrayList<User> users) {
+
+        DefaultTableModel model = (DefaultTableModel)jTableDataUser.getModel();
+
+        model.setRowCount(0);
+
+        for (User user : users) {
+
+            Object[] row = {
+
+                user.getFirstName(),
+
+                user.getLastName(),
+
+                user.getEmail()
+            };
+            
+            model.addRow(row);
+        }
+    }
+    
+    private void refreshTable() {
+
+        int totalData = userList.size();
+
+        totalPage = (int) Math.ceil((double) totalData / pageSize);
+
+        if (totalPage == 0) {
+
+            totalPage = 1;
+        }
+
+        int fromIndex = (currentPage - 1) * pageSize;
+
+        int toIndex = Math.min(fromIndex + pageSize, totalData);
+
+        ArrayList<User> currentData = new ArrayList<>(userList.subList(fromIndex, toIndex));
+
+        loadTable(currentData);
+
+        jLabelPage.setText("Halaman " + currentPage + " / " + totalPage);
+
+        jButtonPrevious.setEnabled(currentPage > 1);
+
+        jButtonNext.setEnabled(currentPage < totalPage);
+    }
+    
+    private void clearForm() {
+
+        jTextFieldFNameIsi.setText("");
+
+        jTextFieldLNameIsi.setText("");
+
+        jTextFieldEmailIsi.setText("");
+
+        jTextFieldCountryIsi.setText("");
+
+        jTextFieldPasswordIsi.setText("");
+
+        selectedUserID = -1;
+
+        jTextFieldFNameIsi.requestFocus();
+    }
+    
+    private boolean validateInput() {
+
+        if (jTextFieldFNameIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"First Name tidak boleh kosong.");
+
+            jTextFieldFNameIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldLNameIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Last Name tidak boleh kosong.");
+
+            jTextFieldLNameIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldEmailIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Email tidak boleh kosong.");
+
+            jTextFieldEmailIsi.requestFocus();
+
+            return false;
+        }
+
+        if (!jTextFieldEmailIsi.getText().contains("@")) {
+
+            JOptionPane.showMessageDialog(this,"Format email tidak valid.");
+
+            jTextFieldEmailIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldCountryIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Country tidak boleh kosong.");
+
+            jTextFieldCountryIsi.requestFocus();
+
+            return false;
+        }
+
+        if (jTextFieldPasswordIsi.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,"Password tidak boleh kosong.");
+
+            jTextFieldPasswordIsi.requestFocus();
+
+            return false;
+        }
+
+        return true;
+
+    }
+    
+    private User getUserFromForm() {
+
+        User user = new User();
+
+        user.setFirstName(jTextFieldFNameIsi.getText());
+
+        user.setLastName(jTextFieldLNameIsi.getText());
+
+        user.setEmail(jTextFieldEmailIsi.getText());
+
+        user.setCountry(jTextFieldCountryIsi.getText());
+
+        user.setPassword(jTextFieldPasswordIsi.getText());
+
+        return user;
+
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabelJudul = new javax.swing.JLabel();
+        jLabelFName = new javax.swing.JLabel();
+        jLabelLName = new javax.swing.JLabel();
+        jLabelEmail = new javax.swing.JLabel();
+        jLabelCountry = new javax.swing.JLabel();
+        jButtonSave = new javax.swing.JButton();
+        jButtonUpdate = new javax.swing.JButton();
+        jButtonDelete = new javax.swing.JButton();
+        jButtonClear = new javax.swing.JButton();
+        jTextFieldFNameIsi = new javax.swing.JTextField();
+        jTextFieldLNameIsi = new javax.swing.JTextField();
+        jTextFieldCountryIsi = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTableDataUser = new javax.swing.JTable();
+        jLabelSearchUser = new javax.swing.JLabel();
+        jTextFieldCariUserIsi = new javax.swing.JTextField();
+        jTextFieldEmailIsi = new javax.swing.JTextField();
+        jLabelPassword = new javax.swing.JLabel();
+        jTextFieldPasswordIsi = new javax.swing.JTextField();
+        jButtonPrevious = new javax.swing.JButton();
+        jLabelPage = new javax.swing.JLabel();
+        jButtonNext = new javax.swing.JButton();
+        jButtonDashboard = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabelJudul.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabelJudul.setText("Data User");
+
+        jLabelFName.setText("First Name");
+
+        jLabelLName.setText("Last Name");
+
+        jLabelEmail.setText("Email");
+
+        jLabelCountry.setText("Country");
+
+        jButtonSave.setText("Save");
+        jButtonSave.addActionListener(this::jButtonSaveActionPerformed);
+
+        jButtonUpdate.setText("Update");
+        jButtonUpdate.addActionListener(this::jButtonUpdateActionPerformed);
+
+        jButtonDelete.setText("Delete");
+        jButtonDelete.addActionListener(this::jButtonDeleteActionPerformed);
+
+        jButtonClear.setText("Clear");
+        jButtonClear.addActionListener(this::jButtonClearActionPerformed);
+
+        jTableDataUser.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "First Name", "Last Name", "Email"
+            }
+        ));
+        jTableDataUser.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTableDataUserMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTableDataUser);
+
+        jLabelSearchUser.setText("Cari User");
+
+        jTextFieldCariUserIsi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCariUserIsiKeyReleased(evt);
+            }
+        });
+
+        jLabelPassword.setText("Password");
+
+        jButtonPrevious.setText("Previous");
+        jButtonPrevious.addActionListener(this::jButtonPreviousActionPerformed);
+
+        jLabelPage.setText("Halaman 1 /  1");
+
+        jButtonNext.setText("Next");
+        jButtonNext.addActionListener(this::jButtonNextActionPerformed);
+
+        jButtonDashboard.setText("Dashboard");
+        jButtonDashboard.addActionListener(this::jButtonDashboardActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(99, 99, 99)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButtonPrevious)
+                        .addGap(275, 275, 275)
+                        .addComponent(jLabelPage)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButtonNext)
+                        .addGap(112, 112, 112))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabelLName, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabelFName, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jTextFieldFNameIsi, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
+                            .addComponent(jTextFieldLNameIsi))
+                        .addGap(44, 44, 44)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabelEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextFieldEmailIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabelPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextFieldPasswordIsi))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabelCountry)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jTextFieldCountryIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButtonSave)
+                                .addGap(28, 28, 28)
+                                .addComponent(jButtonUpdate))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButtonDelete)
+                                .addGap(39, 39, 39)
+                                .addComponent(jButtonClear)))
+                        .addGap(49, 49, 49))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(22, 22, 22)
+                                .addComponent(jLabelJudul))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabelSearchUser, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextFieldCariUserIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 789, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(112, Short.MAX_VALUE))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButtonDashboard)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jLabelJudul)
+                .addGap(49, 49, 49)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabelFName)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextFieldFNameIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButtonSave)
+                        .addComponent(jButtonUpdate)
+                        .addComponent(jLabelEmail)
+                        .addComponent(jTextFieldEmailIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(46, 46, 46)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextFieldLNameIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelLName)
+                    .addComponent(jLabelPassword)
+                    .addComponent(jTextFieldPasswordIsi, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonDelete)
+                    .addComponent(jButtonClear))
+                .addGap(9, 9, 9)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelCountry)
+                    .addComponent(jTextFieldCountryIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(54, 54, 54)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextFieldCariUserIsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelSearchUser))
+                .addGap(27, 27, 27)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
+                .addGap(7, 7, 7)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jButtonPrevious)
+                        .addComponent(jLabelPage))
+                    .addComponent(jButtonNext))
+                .addGap(29, 29, 29)
+                .addComponent(jButtonDashboard)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSaveActionPerformed
+        if (!validateInput()) {
+
+            return;
+        }
+        
+        User user = getUserFromForm();
+
+        boolean success = userController.save(user);
+
+        if (success) {
+
+            JOptionPane.showMessageDialog(this,"Data berhasil disimpan.");
+
+            loadTable();
+
+            clearForm();
+        } else {
+
+            JOptionPane.showMessageDialog(this,"Data gagal disimpan.");
+        }
+    }//GEN-LAST:event_jButtonSaveActionPerformed
+
+    private void jTableDataUserMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableDataUserMouseClicked
+        int selectedRow = jTableDataUser.getSelectedRow();
+        
+        if (selectedRow == -1) {
+            return;
+        }
+
+        int actualIndex =(currentPage - 1) * pageSize + selectedRow;
+        
+        if (actualIndex >= userList.size()) {
+            return;
+        }
+
+        User user = userList.get(actualIndex);
+
+        selectedUserID = user.getId();
+
+        jTextFieldFNameIsi.setText(user.getFirstName());
+
+        jTextFieldLNameIsi.setText(user.getLastName());
+
+        jTextFieldEmailIsi.setText(user.getEmail());
+
+        jTextFieldCountryIsi.setText(user.getCountry());
+
+        jTextFieldPasswordIsi.setText(user.getPassword());
+    }//GEN-LAST:event_jTableDataUserMouseClicked
+
+    private void jButtonUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonUpdateActionPerformed
+        if (!validateInput()) {
+
+            return;
+        }
+
+        if (selectedUserID == -1) {
+
+            JOptionPane.showMessageDialog(this,"Silakan pilih user terlebih dahulu.");
+
+            return;
+        }
+
+        User user = getUserFromForm();
+
+        user.setId(selectedUserID);
+
+        boolean success = userController.update(user);
+
+        if (success) {
+
+            JOptionPane.showMessageDialog(this,"Data berhasil diupdate.");
+
+            loadTable();
+
+            clearForm();
+        } else {
+
+            JOptionPane.showMessageDialog(this,"Data gagal diupdate.");
+        }
+    }//GEN-LAST:event_jButtonUpdateActionPerformed
+
+    private void jButtonClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonClearActionPerformed
+        clearForm();
+    }//GEN-LAST:event_jButtonClearActionPerformed
+
+    private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
+        if (selectedUserID == -1) {
+
+            JOptionPane.showMessageDialog(this,"Silakan pilih user terlebih dahulu.");
+
+            return;
+        }
+
+        int pilihan = JOptionPane.showConfirmDialog(this,
+             "Apakah Anda yakin ingin menghapus data ini?",
+             "Konfirmasi Hapus",
+              JOptionPane.YES_NO_OPTION);
+
+        if (pilihan == JOptionPane.YES_OPTION) {
+
+            boolean success = userController.delete(selectedUserID);
+
+            if (success) {
+
+                JOptionPane.showMessageDialog(this,"Data berhasil dihapus.");
+
+                loadTable();
+
+                clearForm();
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,"Data gagal dihapus.");
+            }
+        }
+    }//GEN-LAST:event_jButtonDeleteActionPerformed
+
+    private void jTextFieldCariUserIsiKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCariUserIsiKeyReleased
+        String keyword = jTextFieldCariUserIsi.getText();
+
+         userList = userController.search(keyword);
+
+         currentPage = 1;
+
+         refreshTable();
+    }//GEN-LAST:event_jTextFieldCariUserIsiKeyReleased
+
+    private void jButtonPreviousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPreviousActionPerformed
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            refreshTable();
+        }
+    }//GEN-LAST:event_jButtonPreviousActionPerformed
+
+    private void jButtonNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNextActionPerformed
+        if (currentPage < totalPage) {
+
+            currentPage++;
+
+            refreshTable();
+        }
+    }//GEN-LAST:event_jButtonNextActionPerformed
+
+    private void jButtonDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDashboardActionPerformed
+        dashboard.loadStatistic();
+        
+        dashboard.setVisible(true);
+
+        dispose();
+    }//GEN-LAST:event_jButtonDashboardActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonClear;
+    private javax.swing.JButton jButtonDashboard;
+    private javax.swing.JButton jButtonDelete;
+    private javax.swing.JButton jButtonNext;
+    private javax.swing.JButton jButtonPrevious;
+    private javax.swing.JButton jButtonSave;
+    private javax.swing.JButton jButtonUpdate;
+    private javax.swing.JLabel jLabelCountry;
+    private javax.swing.JLabel jLabelEmail;
+    private javax.swing.JLabel jLabelFName;
+    private javax.swing.JLabel jLabelJudul;
+    private javax.swing.JLabel jLabelLName;
+    private javax.swing.JLabel jLabelPage;
+    private javax.swing.JLabel jLabelPassword;
+    private javax.swing.JLabel jLabelSearchUser;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTableDataUser;
+    private javax.swing.JTextField jTextFieldCariUserIsi;
+    private javax.swing.JTextField jTextFieldCountryIsi;
+    private javax.swing.JTextField jTextFieldEmailIsi;
+    private javax.swing.JTextField jTextFieldFNameIsi;
+    private javax.swing.JTextField jTextFieldLNameIsi;
+    private javax.swing.JTextField jTextFieldPasswordIsi;
+    // End of variables declaration//GEN-END:variables
+}
